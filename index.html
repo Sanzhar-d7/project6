@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="REST API арқылы жазбаларды алу, сүзу, қосу және жою: 6-практикалық жұмыс">
+  <title>Жазбалар: тестілеуге дайын веб-қосымша</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Негізгі мазмұнға өту</a>
+
+  <header>
+    <h1>Жазбалар</h1>
+    <p class="note">Деректер тәжірибелік API-дан алынады: <code>jsonplaceholder.typicode.com/posts</code>. Бұл – тестілік қызмет.</p>
+    <nav aria-label="Бет бөлімдері">
+      <ul class="nav">
+        <li><a href="#list-section">Жазбалар тізімі</a></li>
+        <li><a href="#add-section">Жаңа жазба</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section id="list-section" aria-labelledby="list-title">
+      <div class="toolbar">
+        <h2 id="list-title" tabindex="-1">Жазбалар тізімі</h2>
+        <div class="buttons">
+          <button id="reload" type="button">Қайта жүктеу</button>
+          <button id="test-error" type="button" class="secondary">Қатені тексеру (404)</button>
+        </div>
+      </div>
+
+      <label for="filter">Жазбаларды іздеу (тақырып немесе мәтін бойынша)</label>
+      <input id="filter" type="search" autocomplete="off" placeholder="Мысалы: qui">
+
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <p id="count" class="count" aria-live="polite"></p>
+      <p id="empty" class="empty" hidden>Іздеу бойынша жазба табылмады.</p>
+      <ul id="posts" class="posts"></ul>
+    </section>
+
+    <section id="add-section" aria-labelledby="form-title">
+      <h2 id="form-title">Жаңа жазба қосу (POST)</h2>
+      <form id="post-form" novalidate>
+        <label for="title">Тақырып</label>
+        <input id="title" name="title" type="text" required maxlength="120" autocomplete="off" aria-describedby="form-error">
+
+        <label for="body">Мәтін</label>
+        <textarea id="body" name="body" rows="4" required maxlength="500" aria-describedby="form-error"></textarea>
+
+        <p id="form-error" class="error" role="alert"></p>
+        <button id="submit" type="submit">Қосу</button>
+      </form>
+
+      <p id="post-status" class="status" role="status" aria-live="polite"></p>
+      <div id="post-result" class="result" hidden>
+        <h3>Серверден келген жауап</h3>
+        <pre id="post-json" tabindex="0" aria-label="Серверден келген JSON жауабы"></pre>
+        <p class="warning">
+          Назар аударыңыз: JSONPlaceholder POST сұранысын тек модельдейді. Жазба серверде шынайы
+          тұрақты сақталмайды, сондықтан бетті қайта жүктегенде ол жоғалады.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>6-практикалық жұмыс. Серверлік кілттер мен парольдер кодта сақталмайды.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
